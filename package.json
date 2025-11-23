@@ -1,0 +1,68 @@
+{
+  "name": "substrate-runtime-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A professional monitoring tool for Substrate blockchain runtime upgrades with multiple notification channels",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "substrate-runtime-monitor": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts --",
+    "build": "tsc",
+    "cli": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check src",
+    "lint:fix": "biome check --write src",
+    "format": "biome format --write src",
+    "prepublishOnly": "pnpm build && pnpm test && pnpm lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mimir-labs/substrate-runtime-monitor.git"
+  },
+  "homepage": "https://github.com/mimir-labs/substrate-runtime-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/mimir-labs/substrate-runtime-monitor/issues"
+  },
+  "packageManager": "pnpm@10.22.0+sha512.bf049efe995b28f527fd2b41ae0474ce29186f7edcb3bf545087bd61fbbebb2bf75362d1307fda09c2d288e1e499787ac12d4fcb617a974718a6051f2eee741c",
+  "keywords": [
+    "substrate",
+    "polkadot",
+    "blockchain",
+    "monitor",
+    "runtime-upgrade",
+    "notification"
+  ],
+  "author": "mimir labs",
+  "license": "Apache License 2.0",
+  "dependencies": {
+    "@polkadot/api": "^16.5.2",
+    "@polkadot/api-augment": "^16.5.2",
+    "@polkadot/rpc-provider": "^16.5.2",
+    "@polkadot/types": "^16.5.2",
+    "@polkadot/util": "^13.5.8",
+    "@polkadot/util-crypto": "^13.5.8",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.6",
+    "@types/node": "^22.19.1",
+    "@types/yargs": "^17.0.35",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
